@@ -1,42 +1,75 @@
 Table table;
-int[] shapes;// will remember each drink's shape number
-color[] cols; //which colour each
+ArrayList<Drink> drinks = new ArrayList<Drink>(); //a list of drink objects
 color[] palette = { #A21414, #A1D8F5, #F293DA, #D09DF0, #FFF096};
 
 
 void setup() {
   size(1000, 600);
-  //reads csv and puts it in table box
-  table = loadTable("Drinkss.csv", "header");
-  
-  shapes = new int[table.getRowCount()];// one slot per drink
-  cols = new color[table.getRowCount()];
-  for (int n = 0; n < shapes.length; n++) {
-    shapes[n] = int(random(5));//0-4
-    cols[n] = palette[int(random(palette.length))]; //random colour
+  table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box
+
+  for int = 0; // i is a counter which starts at 0
+  for (TableRow row : table.rows()){// is a loop, for every row does everything in curly brackets
+    float x = 50 + (i % 15) * 65 + random(-18, 18);// these 2 lines decide where circle goes
+    float y = 50 + (i % 15) * 65 + random(-18, 18);    //gives randommess of position
+    float s = getSize(row.getString("Size"));// reads word in size collumn
+    int shape = int(random(5));
+    color c = palette[int(random(palette.length))];
+    
+    //make one Drink object and put it in the list
+    drinks.add(new Drink(x, y, s, shape, c, row.getString("Date"), row.getString("Flavour")));
+    i = i + 1;
   }
 }
-void draw() { 
-  background(245, 238, 220); //cream background
-  String hoverText = "";
-  
-  int i = 0; // i is a counter which starts at 0
-  for (TableRow row : table.rows()) { // is a loop, for every row does everything in curly brackets
-    float x = 50 + (i % 15) * 65;
-    float y = 60 +(i / 15) * 65; 
-    // these 2 lines decide where circle goes
-    float s = getSize(row.getString("Size"));// reads word in size collumn
-    float drawSize = s;
-    
-    //is the mouse on thsi drink?
-    if (dist(mouseX, mouseY, X, Y) < s / 2) {
-      drawSize = s * 1.2;
-      hoverText = "Date; " + row.getString("Date");
-      String flavour = row.getString("Flavour");
-      if (hasFlavour(flavour)){
-        hoverText = hoverText + "\nFlavour" + flavour;
-      }
+   
+    void draw() { 
+     background(245, 238, 220); //cream background
+     
+     //find which drink the mouse is over (if any)
+     Drink hovered = null;
+     for (Drink d : drinks){
+       if (d. isHovered()){
+         hovered = d;
+       }
+     }
+     
+     // ask every drink to draw itself
+     for (Drink d : drinks) {
+       d.display(d == hovered);
+     }
+     
+     //tooltip last, so sits on top
+     if (hovered !=null) {
+       drawTooltip(hovered,getInfo());
+     }
     }
+    
+    //drink class
+    class Drink{
+      float x, y, size;
+      int shape;
+      color col;
+      String date, flavour;
+      
+      //the constructor, runs when i write new drink
+      Drink(float x, float y, float size, int shape, color col, String date, string flavour){
+        this. x = x;
+        this. y = y;
+        this. size = size;
+        this.shape = shape;
+        this.col = col;
+        this. date = date;
+        this. flavour = flavour;
+      }
+      
+      //is the mouse on me?
+      boolean isHovered() {
+        return dist(mouseX, mouseY, x, y) < size / 2;
+      } 
+      //the text for
+        
+   
+   
+  
     
     pushMatrix();//bookmark in where drink was
     translate(x,y); //locates drinks spot in middle of the spot
@@ -62,6 +95,9 @@ void draw() {
     }
     
     popMatrix();//keeps shapes bookmarked
+    noFill();
+    stroke(255,0,0);
+    ellipse(x, y, s,s );
     i = i + 1;//adds 1 to the counter
   }
   if(!hoverText.equals("")){
