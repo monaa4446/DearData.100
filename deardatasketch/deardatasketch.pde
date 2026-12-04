@@ -7,16 +7,16 @@ void setup() {
   size(1000, 600);
   table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box
 
-  for int = 0; // i is a counter which starts at 0
+  int  i = 0; // i is a counter which starts at 0
   for (TableRow row : table.rows()){// is a loop, for every row does everything in curly brackets
     float x = 50 + (i % 15) * 65 + random(-18, 18);// these 2 lines decide where circle goes
-    float y = 50 + (i % 15) * 65 + random(-18, 18);    //gives randommess of position
+    float y = 50 + (i / 15) * 65 + random(-18, 18);    //gives randommess of position
     float s = getSize(row.getString("Size"));// reads word in size collumn
     int shape = int(random(5));
     color c = palette[int(random(palette.length))];
     
     //make one Drink object and put it in the list
-    drinks.add(new Drink(x, y, s, shape, c, row.getString("Date"), row.getString("Flavour")));
+    drinks.add(new Drink(x, y, s, shape, c, row.getString("Date"), row.getString("Flavour"), row.getString("Drink")));
     i = i + 1;
   }
 }
@@ -39,7 +39,7 @@ void setup() {
      
      //tooltip last, so sits on top
      if (hovered !=null) {
-       drawTooltip(hovered,getInfo());
+       drawTooltip(hovered.getInfo());
      }
     }
     
@@ -48,62 +48,69 @@ void setup() {
       float x, y, size;
       int shape;
       color col;
-      String date, flavour;
+      String date, flavour, name;
+     
+    
       
-      //the constructor, runs when i write new drink
-      Drink(float x, float y, float size, int shape, color col, String date, string flavour){
-        this. x = x;
-        this. y = y;
-        this. size = size;
+      //the constructor, runs when i write new drin
+      Drink(float x, float y, float size, int shape, color col, String date, String flavour, String name){
+        this.x = x;
+        this.y = y;
+        this.size = size;
         this.shape = shape;
         this.col = col;
-        this. date = date;
-        this. flavour = flavour;
+        this.date = date;
+        this.flavour = flavour;
+        this.name = name;
+        
+        
       }
       
       //is the mouse on me?
       boolean isHovered() {
         return dist(mouseX, mouseY, x, y) < size / 2;
       } 
-      //the text for
-        
-   
-   
-  
-    
-    pushMatrix();//bookmark in where drink was
-    translate(x,y); //locates drinks spot in middle of the spot
-    scale(drawSize / 50.0);
-    noStroke();//no outlines
-    
-    int shapeNumber = shapes[i];
-    if (shapeNumber == 0) {
-      drawDaisy(cols[i]);
-    }
+      //the text for hover box
+      String getInfo(){
+        String info =  name + "\nDate: " + date;
+        if (hasFlavour(flavour)){
+          info = info + "\nFlavour:" + flavour;
+        }
+        return info;
+      }
       
-    if (shapeNumber == 1) {
-      drawTulip(cols[i]);
+      //draw myself
+      void display (boolean hovered) {
+        float drawSize = size;
+        if (hovered) {
+          drawSize = size * 1.2;
+        }
+        
+       pushMatrix();//bookmark in where drink was
+       translate(x,y); //locates drinks spot in middle of the spot
+       scale(drawSize / 50.0);
+       noStroke();//no outlines
+       
+        if (shape == 0) {
+          drawDaisy(col);
+        }
+        if (shape == 1) {
+          drawTulip(col);
+        }
+        if (shape == 2) {
+          drawBlossom(col);
+        }
+        if (shape == 3) {
+          drawLeaf(
+          );
+        }
+        if (shape == 4) {
+          drawButterfly(col);
+        }
+        popMatrix(); //;keeps shapes boookmarked
+      }
     }
-   if (shapeNumber == 2) {
-      drawBlossom(cols[i]);
-   }
-    if (shapeNumber == 3) {
-      drawLeaf();
-    }
-    if (shapeNumber == 4) {
-      drawButterfly(cols[i]);
-    }
-    
-    popMatrix();//keeps shapes bookmarked
-    noFill();
-    stroke(255,0,0);
-    ellipse(x, y, s,s );
-    i = i + 1;//adds 1 to the counter
-  }
-  if(!hoverText.equals("")){
-    drawTooltip(hoverText);
-  }
-}
+       
 float getSize(String sizeWord) { // this is a method that returns a value, word goes in number comes out, string so includes letters
   String word = sizeWord.trim().toLowerCase();// needs a number to work on first, then removes spaces and cleans any spelling mistakes 
   
