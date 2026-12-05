@@ -8,10 +8,11 @@ void setup() {
   table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box
 
   int  i = 0; // i is a counter which starts at 0
-  for (TableRow row : table.rows()){// is a loop, for every row does everything in curly brackets
-    float x = 50 + (i % 15) * 65 + random(-18, 18);// these 2 lines decide where circle goes
-    float y = 50 + (i / 15) * 65 + random(-18, 18);    //gives randommess of position
-    float s = getSize(row.getString("Size"));// reads word in size collumn
+  for (TableRow row : table.rows()){ // is a loop, for every row does everything in curly brackets
+    float s = getSize(row.getString("Size"));
+    PVector spot = findSpot(s);
+    float x = spot.x;
+    float y = spot.y;
     int shape = int(random(5));
     color c = palette[int(random(palette.length))];
     
@@ -131,6 +132,29 @@ float getSize(String sizeWord) { // this is a method that returns a value, word 
   return 30;// backup incase anything unexpected
 }
 
+PVector findSpot(float s) {
+  float x = 0;
+  float y = 0;
+  
+  for (int tries = 0; tries < 1000; tries++) {
+    x = random(40, width - 40);
+    y = random(40, height - 40);
+    boolean free = true;
+    for(Drink d : drinks) {
+      //too close if distance is less than 2 radii plus small gap
+      if(dist(x, y, d.x, d.y) < (s + d.size) / 2 + 4) {
+        free = false;
+      }
+    }
+    if (free) {
+      return new  PVector(x, y); // found clear spot
+    }
+  }
+  
+  return new PVector(x, y);// gave up after 1000 tries, use the last one
+}
+      
+    
 boolean hasFlavour(String flavour) {
   if (flavour == null) {
     return false;
@@ -209,6 +233,7 @@ void drawTooltip(String message){
   }
   
   void drawButterfly(color c){
+    fill(c);
     
     //top wings (tilted outwards)
     pushMatrix();
