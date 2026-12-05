@@ -53,7 +53,7 @@ void setup() {
      
     
       
-      //the constructor, runs when i write new drin
+      //the constructor, runs when i write new drink
       Drink(float x, float y, float size, int shape, color col, String date, String flavour, String name){
         this.x = x;
         this.y = y;
@@ -117,19 +117,19 @@ float getSize(String sizeWord) { // this is a method that returns a value, word 
   
   //each if asks if word is small medium or large and return hands back matching number of pixels wide and tall 
   if (word.equals("small")){
-    return 25;
+    return 35;
   }
   
   if (word.equals("medium")){
-    return 40;
+    return 50;
   }
 
   
   if (word.equals("large")){
-    return 60;
+    return 70;
   }
   
-  return 30;// backup incase anything unexpected
+  return 40;// backup incase anything unexpected
 }
 
 PVector findSpot(float s) {
