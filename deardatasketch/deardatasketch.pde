@@ -1,6 +1,6 @@
 Table table;
 ArrayList<Drink> drinks = new ArrayList<Drink>(); //a list of drink objects
-color[] palette = { #A21414, #A1D8F5, #F293DA, #D09DF0, #FFF096};
+color[] palette = { #D99A9A, #B87567 ,#D9B66F, #A8B9C5, #C58B70, #A8B59A };
 
 
 void setup() {
@@ -48,7 +48,9 @@ void setup() {
     class Drink{
       float x, y, size;
       int shape;
-      color col;
+      color col;//fill colour , random from palette
+      color outline;//outline color from flavours
+      boolean flavoured; //true only if drink flavour
       String date, flavour, name;
      
     
@@ -59,10 +61,16 @@ void setup() {
         this.y = y;
         this.size = size;
         this.shape = shape;
-        this.col = col;
         this.date = date;
-        this.flavour = flavour;
+        this.col = col;
+        this.flavour = flavour;       
         this.name = name;
+        
+        //flavoured=has a flavour that isn't N/A
+        this.flavoured = !flavour.trim().equals("N/A");
+        if (flavoured) {
+          this.outline =getOutlineColour();
+        }
         
         
       }
@@ -78,19 +86,54 @@ void setup() {
           info = info + "\nFlavour:" + flavour;
         }
         return info;
+      }      
+      
+      //work out my outline colour from  my flavour
+      color getOutlineColour(){
+        String f = flavour.toLowerCase();
+        
+        //assigning outline colours to the flavours
+        if (f.contains("Lemon")) return color(227,224,140); //yellow
+        if (f.contains("Salted Caramel")) return color(198,142,80); //brown
+        if (f.contains("Summer Fruits")) return color(198,83,120); //berry pink
+        if (f.contains("Mango")) return color(255,179,71); //orange/yellow
+        if (f.contains("Tropical")) return color(53,183,164); //teal/turquoise
+        if (f.contains("Apple and Blackcurrant")) return color(112,75,130); //purple
+        if (f.contains("Strawberry")) return color(201,0,22); //red
+        if (f.contains("White Chocolate")) return color(217,189,150); //beige/cream
+        if (f.contains("Peach")) return color(244,165,130); //coral/orange
+        if (f.contains("Guava")) return color(217,130,145); //rosy-pink
+        if (f.contains("White peach")) return color(232,201,168); //cream/peach
+        if (f.contains("Apple")) return color(141,187,85); //green
+        if (f.contains("Passion Fruit")) return color(217,107,50); //burnt orange
+        if (f.contains("Mango and Coconut")) return color(233,162,59); //golden orange
+        if (f.contains("Forest Fruits")) return color(150,61,77); //red/raspberry
+        if (f.contains("Multifruit")) return color(102,134,181); //dusty blue
+        if (f.contains("Lychee")) return color(244,182,194); //baby pink
+        if (f.contains("Vanilla")) return color(216,197,163); //creamybeige
+        
+        return color(120); //flavour not in my list:grey outline
       }
+
+        
       
       //draw myself
       void display (boolean hovered) {
         float drawSize = size;
         if (hovered) {
-          drawSize = size * 1.2;
         }
         
        pushMatrix();//bookmark in where drink was
+       pushStyle();//stops colours from leaking into next drink
        translate(x,y); //locates drinks spot in middle of the spot
        scale(drawSize / 50.0);
-       noStroke();//no outlines
+       
+       noStroke();
+       if (flavoured){
+         stroke(outline);
+         strokeWeight(4);
+       }
+       
        
         if (shape == 0) {
           drawDaisy(col);
@@ -117,19 +160,19 @@ float getSize(String sizeWord) { // this is a method that returns a value, word 
   
   //each if asks if word is small medium or large and return hands back matching number of pixels wide and tall 
   if (word.equals("small")){
-    return 35;
+    return 30;
   }
   
   if (word.equals("medium")){
-    return 50;
+    return 45;
   }
 
   
   if (word.equals("large")){
-    return 70;
+    return 65;
   }
   
-  return 40;// backup incase anything unexpected
+  return 35;// backup incase anything unexpected
 }
 
 PVector findSpot(float s) {
@@ -196,7 +239,7 @@ void drawTooltip(String message){
   }
   
   void drawTulip(color c){
-    fill(80,170, 90);
+    fill(141,153, 117);
     rect(-2, 6, 4, 19); //stem
     ellipse(8, 16, 14, 6); //little leaf on the stem
     
@@ -217,14 +260,14 @@ void drawTooltip(String message){
   
   void drawLeaf(){
     rotate(PI /6); //tilt it bit so looks naturtal, PI means 180 degrees
-    fill(90, 170, 90);
+    fill(141, 153, 117);
     beginShape();
     vertex(0, -25);// top tip
     bezierVertex(22, -10, 22, 10, 0 , 25);// curve down the right side
     bezierVertex(-22, 10, -22, -10, 0, -25);//curver back up the left side 
     endShape();
     
-    stroke (60, 130, 70);
+    stroke (91, 105, 69);
     strokeWeight(1.5);
     line(0, -20, 0, 22);//middle vein
     line(0, 4, 8, -4);//side veins
