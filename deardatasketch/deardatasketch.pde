@@ -49,7 +49,6 @@ void setup() {
       float x, y, size;
       int shape;
       color col;//fill colour , random from palette
-      color outline;//outline color from flavours
       boolean flavoured; //true only if drink flavour
       String date, flavour, name;
      
@@ -66,11 +65,7 @@ void setup() {
         this.flavour = flavour;       
         this.name = name;
         
-        //flavoured=has a flavour that isn't N/A
-        this.flavoured = !flavour.trim().equals("N/A");
-        if (flavoured) {
-          this.outline =getOutlineColour();
-        }
+      
         
         
       }
@@ -87,33 +82,7 @@ void setup() {
         }
         return info;
       }      
-      
-      //work out my outline colour from  my flavour
-      color getOutlineColour(){
-        String f = flavour.toLowerCase();
-        
-        //assigning outline colours to the flavours
-        if (f.contains("Lemon")) return color(227,224,140); //yellow
-        if (f.contains("Salted Caramel")) return color(198,142,80); //brown
-        if (f.contains("Summer Fruits")) return color(198,83,120); //berry pink
-        if (f.contains("Mango")) return color(255,179,71); //orange/yellow
-        if (f.contains("Tropical")) return color(53,183,164); //teal/turquoise
-        if (f.contains("Apple and Blackcurrant")) return color(112,75,130); //purple
-        if (f.contains("Strawberry")) return color(201,0,22); //red
-        if (f.contains("White Chocolate")) return color(217,189,150); //beige/cream
-        if (f.contains("Peach")) return color(244,165,130); //coral/orange
-        if (f.contains("Guava")) return color(217,130,145); //rosy-pink
-        if (f.contains("White peach")) return color(232,201,168); //cream/peach
-        if (f.contains("Apple")) return color(141,187,85); //green
-        if (f.contains("Passion Fruit")) return color(217,107,50); //burnt orange
-        if (f.contains("Mango and Coconut")) return color(233,162,59); //golden orange
-        if (f.contains("Forest Fruits")) return color(150,61,77); //red/raspberry
-        if (f.contains("Multifruit")) return color(102,134,181); //dusty blue
-        if (f.contains("Lychee")) return color(244,182,194); //baby pink
-        if (f.contains("Vanilla")) return color(216,197,163); //creamybeige
-        
-        return color(120); //flavour not in my list:grey outline
-      }
+     
 
         
       
@@ -124,15 +93,10 @@ void setup() {
         }
         
        pushMatrix();//bookmark in where drink was
-       pushStyle();//stops colours from leaking into next drink
        translate(x,y); //locates drinks spot in middle of the spot
        scale(drawSize / 50.0);
-       
        noStroke();
-       if (flavoured){
-         stroke(outline);
-         strokeWeight(4);
-       }
+      
        
        
         if (shape == 0) {
@@ -209,9 +173,9 @@ boolean hasFlavour(String flavour) {
   return true;
 }
 void drawTooltip(String message){
-  String[] lines = split(message, '\n');
-  float boxW = 190;
-  float boxH = 16 + lines.length * 18;
+  String[] lines = split(message, '\n');//new line for 3 lines of text
+  float boxW = 185;//width
+  float boxH = 10 + lines.length * 18;
   float boxX = constrain(mouseX + 15, 0, width - boxW - 5);
   float boxY = constrain(mouseY + 15, 0, height - boxH - 5);
   
@@ -241,12 +205,13 @@ void drawTooltip(String message){
   void drawTulip(color c){
     fill(141,153, 117);
     rect(-2, 6, 4, 19); //stem
-    ellipse(8, 16, 14, 6); //little leaf on the stem
+    ellipse(8, 16, 14, 6); //leaf
     
+    //front petal: an oval with a pointed tip on top
     fill(c);
-    ellipse(-8,-4,14,26); //left petal(behind)
-    ellipse(8,-4,14,26);  //right petal(behind)
-    ellipse(0,-6,15,30);  //middle petal(in front)
+    ellipse(-8, -4, 14, 26);// left petal behind
+    ellipse(8, -4, 14, 26);//right petal behind
+    ellipse(0,-6,15,30);//midlle petal (in front)
   }
   void drawBlossom(color c){
     fill(c);
