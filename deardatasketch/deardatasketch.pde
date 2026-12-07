@@ -155,32 +155,32 @@ PVector findSpot(float s) {//gives back a position(x and y together); sis size o
 }
       
     
-boolean hasFlavour(String flavour) {
-  if (flavour == null) {
-    return false;
+boolean hasFlavour(String flavour) {// gives back true or false, does this drink have a real flavour
+  if (flavour == null) {//no text at all
+    return false; //so no flavour return stops the method here
   }
-  String f = flavour.trim().toLowerCase();
-  if (f.equals("") || f.equals("n/a")) {
-    return false;
+  String f = flavour.trim().toLowerCase();//clean it: remove stray spaces and make it lower case, so "N/A" and "n/a"
+  if (f.equals("") || f.equals("n/a")) {//empty text, or N/A (|| means :"or")
+    return false;//no flavour
   }
-  return true;
+  return true;//anything else is a real flavour 
 }
-void drawTooltip(String message){
+void drawTooltip(String message){//draws info box: message is text shown in box
   String[] lines = split(message, '\n');//new line for 3 lines of text
-  float boxW = 185;//width
-  float boxH = 10 + lines.length * 18;
-  float boxX = constrain(mouseX + 15, 0, width - boxW - 5);
-  float boxY = constrain(mouseY + 15, 0, height - boxH - 5);
+  float boxW = 185;//width in pixels
+  float boxH = 10 + lines.length * 18;//height 18 pixels for each line of text plus 10 for padding
+  float boxX = constrain(mouseX + 15, 0, width - boxW - 5);//x of the box, 15 right of mouse kept inside window
+  float boxY = constrain(mouseY + 15, 0, height - boxH - 5);//y of the box, 15 below the mouse, kept inside the window
   
-  noStroke();
-  fill(60,90,60,230);
-  rect(boxX, boxY, boxW, boxH, 8);
+  noStroke();//no outline on box
+  fill(60,90,60,230);//dark green, slightly see-through
+  rect(boxX, boxY, boxW, boxH, 8);//draws box, 8= how round the corners are
   
   
-  fill(255);
-  textAlign(LEFT, TOP);
-  textSize(13);
-  text(message, boxX + 10, boxY + 8);
+  fill(255); //white for text
+  textAlign(LEFT, TOP);//text starts from topleft corner
+  textSize(13);//letter size
+  text(message, boxX + 10, boxY + 8);//write message inside box
 }
   
   
