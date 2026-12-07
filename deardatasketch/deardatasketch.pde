@@ -80,10 +80,9 @@ void setup() { //runs once when you press run
       }  
      
            
-      
       //draw myself
       void display () {
-        float drawSize = size;
+        float drawSize = size;// size of shape it will draw
       
         
        
@@ -113,42 +112,42 @@ void setup() { //runs once when you press run
       }
     }
        
-float getSize(String sizeWord) { // this is a method that returns a value, word goes in number comes out, string so includes letters
+float getSize(String sizeWord) { // this is a method that returns a value, word goes in number of pixels comes out, string so includes letters
   String word = sizeWord.trim().toLowerCase();// needs a number to work on first, then removes spaces and cleans any spelling mistakes 
   
   //each if asks if word is small medium or large and return hands back matching number of pixels wide and tall 
   if (word.equals("small")){
-    return 30;
+    return 30;//small drink = 30 pixels
   }
   
   if (word.equals("medium")){
-    return 45;
+    return 45;//medium drink = 45 pixels
   }
 
   
   if (word.equals("large")){
-    return 65;
+    return 65;//large drink= 65 pixels
   }
   
-  return 35;// backup incase anything unexpected
+  return 35;// backup incase word is  anything unexpected
 }
 
-PVector findSpot(float s) {
-  float x = 0;
+PVector findSpot(float s) {//gives back a position(x and y together); sis size of drink being placed
+  float x = 0;//boxes to hold position 
   float y = 0;
   
-  for (int tries = 0; tries < 1000; tries++) {
-    x = random(40, width - 40);
-    y = random(40, height - 40);
-    boolean free = true;
-    for(Drink d : drinks) {
+  for (int tries = 0; tries < 1000; tries++) {//try up to 1000 random spots
+    x = random(40, width - 40);//random x, kept 40  pixels away from left and right edges
+    y = random(40, height - 40);//random y, kept 40 pixels away from the top and bottom edges
+    boolean free = true;//assume this spot is clear until proven otherwise
+    for(Drink d : drinks) {//check against every drink already placed
       //too close if distance is less than 2 radii plus small gap
       if(dist(x, y, d.x, d.y) < (s + d.size) / 2 + 4) {
-        free = false;
+        free = false;//will touch or overlap, so spot isn't free
       }
     }
-    if (free) {
-      return new  PVector(x, y); // found clear spot
+    if (free) {// if no drink was too close
+      return new  PVector(x, y); // found clear spot so hand it back
     }
   }
   
