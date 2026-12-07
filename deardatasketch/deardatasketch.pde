@@ -34,7 +34,7 @@ void setup() { //runs once when you press run
      
      // ask every drink to draw itself
      for (Drink d : drinks) {//go through drinks again
-       d.display(d == hovered);//true for hovered drink, false for rest
+       d.display();//each drink draws itself
      }
      
      //tooltip last, so sits on top
@@ -67,49 +67,49 @@ void setup() { //runs once when you press run
       }
       
       //is the mouse on me?
-      boolean isHovered() {
-        return dist(mouseX, mouseY, x, y) < size / 2;
+      boolean isHovered() {//gives true or false
+        return dist(mouseX, mouseY, x, y) < size / 2;//true if mouse is closer to centre than radius
       } 
       //the text for hover box
-      String getInfo(){
-        String info =  name + "\nDate: " + date;
-        if (hasFlavour(flavour)){
-          info = info + "\nFlavour:" + flavour;
+      String getInfo(){//gives back piece of text
+        String info =  name + "\nDate: " + date;//start with name, then new line then date
+        if (hasFlavour(flavour)){//only if it has have a real flavour
+          info = info + "\nFlavour:" + flavour;//add new line with flavour
         }
-        return info;
-      }      
+        return info;//give finished text back
+      }  
      
+           
       
       //draw myself
-      void display (boolean hovered) {
+      void display () {
         float drawSize = size;
-        if (hovered) {
-        }
+      
         
-       pushMatrix();//bookmark in where drink was
+       
+       pushMatrix() ;//bookmark in where drink was
        translate(x,y); //locates drinks spot in middle of the spot
-       scale(drawSize / 50.0);
-       noStroke();
+       scale(drawSize / 50.0);//resizes drawing: my shapes are designed at 50 pixels
+       noStroke();//no outlines
       
        
        
-        if (shape == 0) {
-          drawDaisy(col);
+        if (shape == 0) {//checks shape number
+          drawDaisy(col); //0 = daisy, drawn in colour
         }
         if (shape == 1) {
-          drawTulip(col);
+          drawTulip(col);// 1 = tulip
         }
         if (shape == 2) {
-          drawBlossom(col);
+          drawBlossom(col);// 2= blosssom
         }
         if (shape == 3) {
-          drawLeaf(
-          );
+          drawLeaf();//3= leaf ( has own green colour )
         }
         if (shape == 4) {
-          drawButterfly(col);
+          drawButterfly(col); //4 = butterfly
         }
-        popMatrix(); //;keeps shapes boookmarked
+        popMatrix(); //;keeps shapes boookmarked so next drink isn't affected
       }
     }
        
