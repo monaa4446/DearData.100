@@ -185,23 +185,23 @@ void drawTooltip(String message){//draws info box: message is text shown in box
   
   
   // Garden shapes//
-  void drawDaisy(color c) {
-    fill(c);
+  void drawDaisy(color c) {//draws daisy around (0,0), c is colour  passed in
+    fill(c);//petals are filled with the colour that was passed in
     for(int p = 0; p < 8; p++){ // repeats everything inside the loop 6 times for 6 petals
       rotate(TAU / 8);//rotates it so each petal faces a different way,TAU means 360 degrees
       ellipse(0, 13, 10, 22); //one thin petal
     }
-    fill(255,220,90);
-    ellipse(0, 0, 16, 16); //yellow middle
+    fill(255,220,90);//yellow colour
+    ellipse(0, 0, 16, 16); //yellow middle, drawn last so covers where petals meet
   }
   
   void drawTulip(color c){
-    fill(141,153, 117);
-    rect(-2, 6, 4, 19); //stem
-    ellipse(8, 16, 14, 6); //leaf
+    fill(141,153, 117);//sage green for stem and leaf
+    rect(-2, 6, 4, 19); //stem, thin rectangle, top left corner is at -2, 6, 4 wide and 19 tall
+    ellipse(8, 16, 14, 6); //leaf on stem
     
     //front petal: an oval with a pointed tip on top
-    fill(c);
+    fill(c);//switch to petal colour passed in
     ellipse(-8, -4, 14, 26);// left petal behind
     ellipse(8, -4, 14, 26);//right petal behind
     ellipse(0,-6,15,30);//midlle petal (in front)
