@@ -1,71 +1,67 @@
-Table table;
-ArrayList<Drink> drinks = new ArrayList<Drink>(); //a list of drink objects
-color[] palette = { #D99A9A, #B87567 ,#D9B66F, #A8B9C5, #C58B70, #A8B59A };
+Table table;//empty box which fills up from loadTable
+ArrayList<Drink> drinks = new ArrayList<Drink>(); //a list of drink objects, starts empty loop adds to it, one drink object per row
+color[] palette = { #D99A9A, #B87567 ,#D9B66F, #A8B9C5, #C58B70, #A8B59A };//list of 6 colours(hex codes) for shapes
 
 
-void setup() {
-  size(1000, 600);
-  table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box
+void setup() { //runs once when you press run
+  size(1000, 600);//window- 1000pixels wide , 600 tall
+  table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box, header is thr firts row in collum name
 
-  int  i = 0; // i is a counter which starts at 0
   for (TableRow row : table.rows()){ // is a loop, for every row does everything in curly brackets
-    float s = getSize(row.getString("Size"));
-    PVector spot = findSpot(s);
-    float x = spot.x;
-    float y = spot.y;
-    int shape = int(random(5));
-    color c = palette[int(random(palette.length))];
+    float s = getSize(row.getString("Size"));//reads row Size word and turns into pixels
+    PVector spot = findSpot(s);//finds random spot that doesnt overlap other drinks, PVector is a holder for an x and y together
+    float x = spot.x;//take x out of spot
+    float y = spot.y;//take y out of spot
+    int shape = int(random(5));// random number 0-4 picks the shape
+    color c = palette[int(random(palette.length))];//picks random colour from colour palette
     
-    //make one Drink object and put it in the list
+    //make one Drink object and add it in the list
     drinks.add(new Drink(x, y, s, shape, c, row.getString("Date"), row.getString("Flavour"), row.getString("Drink")));
-    i = i + 1;
+    
   }
 }
    
-    void draw() { 
+    void draw() { //runs again and again (60 times each second)
      background(245, 238, 220); //cream background
      
      //find which drink the mouse is over (if any)
-     Drink hovered = null;
-     for (Drink d : drinks){
-       if (d. isHovered()){
-         hovered = d;
+     Drink hovered = null;//noo drink yet
+     for (Drink d : drinks){//goes through every drink in list, one at a time
+       if (d. isHovered()){//asks drink 'is mouse on you?'
+         hovered = d;//if yes, remembers it
        }
      }
      
      // ask every drink to draw itself
-     for (Drink d : drinks) {
-       d.display(d == hovered);
+     for (Drink d : drinks) {//go through drinks again
+       d.display(d == hovered);//true for hovered drink, false for rest
      }
      
      //tooltip last, so sits on top
-     if (hovered !=null) {
-       drawTooltip(hovered.getInfo());
+     if (hovered !=null) {//only if mouse is on a drink
+       drawTooltip(hovered.getInfo());//get that drinks text and draw info box
      }
     }
     
     //drink class
-    class Drink{
-      float x, y, size;
-      int shape;
+    class Drink{//blueprint for one drink
+      float x, y, size;//where it is and how big
+      int shape;//what shape it is (from 0-4)
       color col;//fill colour , random from palette
-      boolean flavoured; //true only if drink flavour
-      String date, flavour, name;
+      String date, flavour, name;//text details from csv
      
     
       
       //the constructor, runs when i write new drink
       Drink(float x, float y, float size, int shape, color col, String date, String flavour, String name){
-        this.x = x;
-        this.y = y;
-        this.size = size;
-        this.shape = shape;
-        this.date = date;
-        this.col = col;
-        this.flavour = flavour;       
-        this.name = name;
-        
-      
+        this.x = x;//copy incomimg x into drinks own x box
+        this.y = y;//y position, from findSpot() in setup()
+        this.size = size;//how big it is, from getSize() small medium large
+        this.shape = shape;//random number from 0-4 that decides shape
+        this.date = date;//date of date column of csv
+        this.col = col; //fill colour, random from paletter
+        this.flavour = flavour;//flavour from flavour collumn  
+        this.name = name;//drink from drink collumn
         
         
       }
@@ -83,8 +79,6 @@ void setup() {
         return info;
       }      
      
-
-        
       
       //draw myself
       void display (boolean hovered) {
