@@ -5,18 +5,17 @@ color[] palette = { #D99A9A, #B87567 ,#D9B66F, #A8B9C5, #C58B70, #A8B59A };//lis
 
 void setup() { //runs once when you press run
   size(1000, 600);//window- 1000pixels wide , 600 tall
-  table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box, header is thr firts row in collum name
+  table = loadTable("Drinkss.csv", "header");  //reads csv and puts it in table box, header is the first row in collumn name
 
   for (TableRow row : table.rows()){ // is a loop, for every row does everything in curly brackets
     float s = getSize(row.getString("Size"));//reads row Size word and turns into pixels
     PVector spot = findSpot(s);//finds random spot that doesnt overlap other drinks, PVector is a holder for an x and y together
     float x = spot.x;//take x out of spot
     float y = spot.y;//take y out of spot
-    int shape = int(random(5));// random number 0-4 picks the shape
     color c = palette[int(random(palette.length))];//picks random colour from colour palette
     
     //make one Drink object and add it in the list
-    drinks.add(new Drink(x, y, s, shape, c, row.getString("Date"), row.getString("Flavour"), row.getString("Drink")));
+    drinks.add(new Drink(x, y, s, c, row.getString("Date"), row.getString("Flavour"), row.getString("Drink")));
     
   }
 }
@@ -53,16 +52,21 @@ void setup() { //runs once when you press run
     
       
       //the constructor, runs when i write new drink
-      Drink(float x, float y, float size, int shape, color col, String date, String flavour, String name){
+      Drink(float x, float y, float size, color col, String date, String flavour, String name){
         this.x = x;//copy incomimg x into drinks own x box
         this.y = y;//y position, from findSpot() in setup()
         this.size = size;//how big it is, from getSize() small medium large
-        this.shape = shape;//random number from 0-4 that decides shape
         this.date = date;//date of date column of csv
-        this.col = col; //fill colour, random from paletter
+        this.col = col; //fill colour, random from palette
         this.flavour = flavour;//flavour from flavour collumn  
         this.name = name;//drink from drink collumn
         
+        //the drink works out its own shape from its data
+        if (hasFlavour(flavour)) {//if it has a real flavour 
+          this.shape = int(random(3));//it is a flower, 0, 1, 2 are all flowers
+        }else {//if it has no flavour
+          this.shape = 3 + int(random(2));//it is a leaf or butterfly(3, 4)
+        }
         
       }
       
@@ -74,7 +78,7 @@ void setup() { //runs once when you press run
       String getInfo(){//gives back piece of text
         String info =  name + "\nDate: " + date;//start with name, then new line then date
         if (hasFlavour(flavour)){//only if it has have a real flavour
-          info = info + "\nFlavour:" + flavour;//add new line with flavour
+          info = info + "\nFlavour: " + flavour;//add new line with flavour
         }
         return info;//give finished text back
       }  
@@ -113,7 +117,7 @@ void setup() { //runs once when you press run
     }
        
 float getSize(String sizeWord) { // this is a method that returns a value, word goes in number of pixels comes out, string so includes letters
-  String word = sizeWord.trim().toLowerCase();// needs a number to work on first, then removes spaces and cleans any spelling mistakes 
+  String word = sizeWord.trim().toLowerCase();// needs a word to work on first, then removes spaces and cleans any spelling mistakes 
   
   //each if asks if word is small medium or large and return hands back matching number of pixels wide and tall 
   if (word.equals("small")){
@@ -132,7 +136,7 @@ float getSize(String sizeWord) { // this is a method that returns a value, word 
   return 35;// backup incase word is  anything unexpected
 }
 
-PVector findSpot(float s) {//gives back a position(x and y together); sis size of drink being placed
+PVector findSpot(float s) {//gives back a position(x and y together); s is size of drink being placed
   float x = 0;//boxes to hold position 
   float y = 0;
   
@@ -187,7 +191,7 @@ void drawTooltip(String message){//draws info box: message is text shown in box
   // Garden shapes//
   void drawDaisy(color c) {//draws daisy around (0,0), c is colour  passed in
     fill(c);//petals are filled with the colour that was passed in
-    for(int p = 0; p < 8; p++){ // repeats everything inside the loop 6 times for 6 petals
+    for(int p = 0; p < 8; p++){ // repeats everything inside the loop 8 times for 8 petals
       rotate(TAU / 8);//rotates it so each petal faces a different way,TAU means 360 degrees
       ellipse(0, 13, 10, 22); //one thin petal
     }
@@ -200,83 +204,85 @@ void drawTooltip(String message){//draws info box: message is text shown in box
     rect(-2, 6, 4, 19); //stem, thin rectangle, top left corner is at -2, 6, 4 wide and 19 tall
     ellipse(8, 16, 14, 6); //leaf on stem
     
-    //front petal: an oval with a pointed tip on top
     fill(c);//switch to petal colour passed in
     ellipse(-8, -4, 14, 26);// left petal behind
     ellipse(8, -4, 14, 26);//right petal behind
-    ellipse(0,-6,15,30);//midlle petal (in front)
+    ellipse(0,-6,15,30);//middle petal (in front)
   }
   void drawBlossom(color c){
-    fill(c);
-    for (int p = 0;p < 5; p++){
-      rotate(TAU / 5);
+    fill(c);//colour is passed in
+    for (int p = 0;p < 5; p++){//repeats loop 5 times to create 5 petals
+      rotate(TAU / 5);//rotates drawing angle by 1/5 of full circle
       ellipse(0, 11, 18, 18); // one round petal
     }
-    fill(255, 200, 80);
-    ellipse(0,0,12,12); //middle
+    fill(255, 200, 80);//yellow
+    ellipse(0,0,12,12); //middle centre
   }
   
   void drawLeaf(){
-    rotate(PI /6); //tilt it bit so looks naturtal, PI means 180 degrees
-    fill(141, 153, 117);
-    beginShape();
-    vertex(0, -25);// top tip
+    rotate(PI /6); //rotates by 30 degrees so looks natural, PI means 180 degrees
+    fill(141, 153, 117);//green leaf colour
+    beginShape();//starts creating shape using points
+    vertex(0, -25);// top tip of leaf, sets starting point of leaf
     bezierVertex(22, -10, 22, 10, 0 , 25);// curve down the right side
-    bezierVertex(-22, 10, -22, -10, 0, -25);//curver back up the left side 
-    endShape();
+    bezierVertex(-22, 10, -22, -10, 0, -25);//curve back up the left side connecting to starting point
+    endShape();//finishes drawing leaf 
     
-    stroke (91, 105, 69);
-    strokeWeight(1.5);
+    stroke (91, 105, 69);//sets outline and veins to darker green
+    strokeWeight(1.5);//thickness of leaf veins
     line(0, -20, 0, 22);//middle vein
-    line(0, 4, 8, -4);//side veins
-    line(0, 4, -8, -4);
-    noStroke();
+    line(0, 4, 8, -4);//side right vein
+    line(0, 4, -8, -4);//side left vein
+    noStroke();//removes outlines from any shapes drawn afterwards
   }
   
   void drawButterfly(color c){
-    fill(c);
+    fill(c);//sets colour of wings
     
     //top wings (tilted outwards)
-    pushMatrix();
-    translate(-10, -8);
-    rotate(-PI / 5);
-    ellipse(0,0,22,32);
-    popMatrix();
+    pushMatrix();//saves current coordinate system
+    translate(-10, -8);//drawing position is moved to upper left
+    rotate(-PI / 5);//rotates left wing outwards by -36 degrees
+    ellipse(0,0,22,32);//top left wing
+    popMatrix();//restores original coordinate system
     
-    pushMatrix();
-    translate(10, -8);
-    rotate(PI / 5);
-    ellipse(0,0,22,32);
-    popMatrix();
+    pushMatrix();//saves current coordinate system
+    translate(10, -8);//drawing position is moved to upper right
+    rotate(PI / 5);//rotates right wing by 36 degrees
+    ellipse(0,0,22,32);//top right wing
+    popMatrix();//restores original coordinate system
+    
     
     //bottom wings (smaller)
-    pushMatrix();
-    translate(-8,10);
-    rotate(PI/6);
-    ellipse(0,0,16,22);
-    popMatrix();
+    pushMatrix();//saves current coordinate system
+    translate(-8,10);//positions bottom left wing
+    rotate(PI/6);//slightly rotates bottom left wing
+    ellipse(0,0,16,22);//smaller bottom left wing
+    popMatrix();//restores original coordinate system
     
-    pushMatrix();
-    translate(8, 10);
-    rotate(-PI /6);
-    ellipse(0, 0, 16, 22);
-    popMatrix();
+    
+    pushMatrix();//saves current coordinate system
+    translate(8, 10);//positions bottom right 
+    rotate(-PI /6);//slightly rotates bottom right wing in opposite direction
+    ellipse(0, 0, 16, 22);//smaller bottom right wing
+    popMatrix();//restores original coordinate system
+    
     
     
     //white spots on the wings 
-    fill(255, 255, 255, 190);
-    ellipse(-14, -12, 7, 7);
-    ellipse(14, -12, 7, 7);
-    ellipse(-9, 12, 5, 5 );
-    ellipse(9, 12, 5, 5);
+    fill(255, 255, 255, 190);//transparent white colour
+    ellipse(-14, -12, 7, 7);//adds to top left wing
+    ellipse(14, -12, 7, 7);//adds to top right wing
+    ellipse(-9, 12, 5, 5 );//adds to bottom left wing
+    ellipse(9, 12, 5, 5);//adds to bottom right wing
     
     //body and antennae
-    fill(70,50,60);
-    ellipse(0,0,6,34);
-    stroke(70, 50, 60);
-    strokeWeight(1.5);
-    line(0, -16, -6, -25);
-    line(0, -16, 6, -25);
-    noStroke();
+    fill(70,50,60);//body colour is set to dark brown-purple
+    ellipse(0,0,6,34);//long narrow body
+    stroke(70, 50, 60);//antennae colour matches body
+    strokeWeight(1.5);//thickness of antennae
+    line(0, -16, -6, -25);//draws left antennae
+    line(0, -16, 6, -25);//draws right antennae
+    noStroke();//removes outlines from any shapes drawn after
   }
     
