@@ -1,3 +1,3 @@
 # DearData
-Dear data creative coding project.
+
 My sketch visualises 101 drinks I consumed over approximately one month. For each drink I recorded the type of drink, date, the flavour(if it had one) and the size in my CSV file. Each drink is shown as one drink in a garden. Size shows the size of the drink, where bigger shapes are larger drinks. The shape shows whether the drink has a flavour. Drinks with a flavour are one of 3 types of flower, while drinks with no flavour are either a leaf or a butterfly. The colours are positions of the shapes are random and purely decorative, so they don't represent any data. Hovering over a shape shows the name of the drink and the date it was drunk, and the flavour if there was any. I chose a garden theme because I like floral themes and I felt a garden was a creative way to visualise my data.
